@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadDescription</key>
+	<string>Screen Recording privacy policy for ClassMonitor Student.</string>
+	<key>PayloadDisplayName</key>
+	<string>ClassMonitor Student Screen Recording</string>
+	<key>PayloadIdentifier</key>
+	<string>__PROFILE_IDENTIFIER__.pppc-screen-recording</string>
+	<key>PayloadOrganization</key>
+	<string>__ORGANIZATION__</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>__PROFILE_UUID__</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>ClassMonitor Student Screen Recording</string>
+			<key>PayloadIdentifier</key>
+			<string>__PROFILE_IDENTIFIER__.pppc-screen-recording.payload</string>
+			<key>PayloadType</key>
+			<string>com.apple.TCC.configuration-profile-policy</string>
+			<key>PayloadUUID</key>
+			<string>__PAYLOAD_UUID__</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>Services</key>
+			<dict>
+				<key>ScreenCapture</key>
+				<array>
+					<dict>
+						<key>Authorization</key>
+						<string>AllowStandardUserToSetSystemService</string>
+						<key>CodeRequirement</key>
+						<string>__CODE_REQUIREMENT__</string>
+						<key>Comment</key>
+						<string>Allow a standard user to grant Screen Recording to ClassMonitor Student. macOS does not allow PPPC profiles to silently grant ScreenCapture access.</string>
+						<key>Identifier</key>
+						<string>__BUNDLE_ID__</string>
+						<key>IdentifierType</key>
+						<string>bundleID</string>
+						<key>StaticCode</key>
+						<false/>
+					</dict>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

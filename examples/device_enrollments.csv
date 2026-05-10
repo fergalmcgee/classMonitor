@@ -1,0 +1,5 @@
+device_name,device_uuid,student_school_id,auto_approve,notes
+MacBook-Air-042,,S1001,true,MDM preload example
+MacBook-Air-043,,S1002,true,MDM preload example
+MacBook-Air-044,,S1003,true,MDM preload example
+

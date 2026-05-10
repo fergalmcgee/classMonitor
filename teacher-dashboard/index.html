@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClassMonitor</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="login-panel" id="loginPanel">
+        <div>
+          <p class="eyebrow">ClassMonitor</p>
+          <h1>Staff sign in</h1>
+        </div>
+        <form id="loginForm" class="login-form">
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" value="teacher@example.edu" required>
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="current-password" value="teacherpass" required>
+          </label>
+          <button type="submit">Sign in</button>
+          <p class="form-error" id="loginError"></p>
+        </form>
+      </section>
+
+      <section class="workspace hidden" id="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">ClassMonitor</p>
+            <h1 id="teacherName">Classes</h1>
+          </div>
+          <button class="secondary" id="signOutButton" type="button">Sign out</button>
+        </header>
+
+        <div class="layout" id="teacherWorkspace">
+          <aside class="class-list">
+            <div class="section-heading">
+              <h2>Classes</h2>
+              <button class="secondary" id="refreshClassesButton" type="button">Refresh</button>
+            </div>
+            <div id="classes"></div>
+          </aside>
+
+          <section class="session-area">
+            <div class="session-toolbar">
+              <div>
+                <p class="eyebrow" id="sessionState">No active session</p>
+                <h2 id="sessionTitle">Select a class</h2>
+              </div>
+              <div class="toolbar-actions">
+                <button id="startSessionButton" type="button" disabled>Start session</button>
+                <button class="secondary" id="endSessionButton" type="button" disabled>End session</button>
+              </div>
+            </div>
+
+            <div class="command-bar">
+              <input id="blankMessage" value="Please look at the front" aria-label="Blank screen message">
+              <button id="blankSelectedButton" type="button" disabled>Blank selected</button>
+              <button id="blankAllButton" type="button" disabled>Blank class</button>
+              <button class="secondary" id="unblankButton" type="button" disabled>Unblank</button>
+              <button id="broadcastSelectedButton" type="button" disabled>Broadcast selected</button>
+              <button id="broadcastAllButton" type="button" disabled>Broadcast class</button>
+              <button class="secondary" id="stopBroadcastButton" type="button" disabled>Stop broadcast</button>
+            </div>
+
+            <div class="alerts" id="alerts"></div>
+            <div class="student-grid" id="studentGrid"></div>
+          </section>
+        </div>
+
+        <section class="admin-panel hidden" id="adminPanel">
+          <section class="admin-import">
+            <div>
+              <p class="eyebrow">Import</p>
+              <h2>CSV Roster Import</h2>
+            </div>
+            <form id="csvImportForm" class="csv-import-form">
+              <select id="csvImportType" aria-label="CSV import type">
+                <option value="students">Students</option>
+                <option value="memberships">Class memberships</option>
+                <option value="device_enrollments">Device enrollments</option>
+                <option value="teachers">Teachers</option>
+              </select>
+              <input id="csvImportFile" type="file" accept=".csv,text/csv" required aria-label="CSV file">
+              <input id="csvDefaultPassword" type="text" value="changeme" aria-label="Default teacher password">
+              <button type="submit">Import CSV</button>
+            </form>
+            <p class="tile-meta" id="csvImportHelp">Students CSV: school_id,name</p>
+            <p class="form-error" id="csvImportResult"></p>
+          </section>
+
+          <div class="admin-header">
+            <div>
+              <p class="eyebrow">Admin</p>
+              <h2>Device Approvals</h2>
+            </div>
+            <button class="secondary" id="refreshAdminButton" type="button">Refresh</button>
+          </div>
+
+          <div class="admin-summary" id="adminSummary"></div>
+          <div class="admin-devices" id="adminDevices"></div>
+
+          <section class="admin-roster">
+            <div class="admin-header">
+              <div>
+                <p class="eyebrow">Roster</p>
+                <h2>Class Memberships</h2>
+              </div>
+              <input id="rosterSearch" type="search" placeholder="Search student, class, or teacher" aria-label="Search roster">
+            </div>
+
+            <div class="roster-layout">
+              <div>
+                <h3>Classes</h3>
+                <div class="roster-list" id="adminClassList"></div>
+              </div>
+              <div>
+                <h3>Students</h3>
+                <div class="roster-list" id="adminStudentList"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <dialog id="previewDialog">
+        <div class="dialog-header">
+          <h2 id="previewTitle">Student screen</h2>
+          <button class="secondary" id="closePreviewButton" type="button">Close</button>
+        </div>
+        <img id="largePreview" alt="Selected student screen preview">
+      </dialog>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadDescription</key>
+	<string>Managed login item approval for ClassMonitor Student.</string>
+	<key>PayloadDisplayName</key>
+	<string>ClassMonitor Student Managed Login Item</string>
+	<key>PayloadIdentifier</key>
+	<string>__PROFILE_IDENTIFIER__.managed-login-item</string>
+	<key>PayloadOrganization</key>
+	<string>__ORGANIZATION__</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>__PROFILE_UUID__</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>ClassMonitor Student Login Item</string>
+			<key>PayloadEnabled</key>
+			<true/>
+			<key>PayloadIdentifier</key>
+			<string>__PROFILE_IDENTIFIER__.managed-login-item.payload</string>
+			<key>PayloadType</key>
+			<string>com.apple.servicemanagement</string>
+			<key>PayloadUUID</key>
+			<string>__PAYLOAD_UUID__</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>Rules</key>
+			<array>
+				<dict>
+					<key>RuleType</key>
+					<string>BundleIdentifier</string>
+					<key>RuleValue</key>
+					<string>__BUNDLE_ID__</string>
+					<key>TeamIdentifier</key>
+					<string>__TEAM_ID__</string>
+					<key>Comment</key>
+					<string>Allow and lock ClassMonitor Student as a managed login item.</string>
+				</dict>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
